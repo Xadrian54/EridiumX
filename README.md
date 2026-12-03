@@ -1,6 +1,6 @@
 # EridiumX
 
-**v0.20.2** Desktop tools for encryption, passwords, authenticator codes and local file transfers, with optional Secure Share integration and a customizable workspace.
+Desktop tools for encryption, passwords, authenticator codes and local file transfers, with optional Secure Share integration and a customizable workspace.
 
 Application source is maintained privately. This repository provides public release packages and documentation. `SecureExtended` remains the internal name in some paths and formats.
 
@@ -33,13 +33,25 @@ Tab shortcuts
 | Secure Share | Inspect metadata, retrieve encrypted content and forward supported encrypted containers unchanged to a local device. |
 | Quick Share | Browser-based QR/NFC exchanges and native app reception, bounded collection counts and file expiry. Forward downloads to LocalSend or relay local receptions into an existing Quick exchange. |
 | LocalSend | Local network discovery, manual IP entry, file selection, HTTPS transfer, progress and cancellation. Compatible with [LocalSend: Transfer Files](https://play.google.com/store/apps/details?id=org.localsend.localsend_app). |
-| Rooms / Voice / Party | Encrypted Rooms, automatic updates, unread indication and access to voice and browser Watchparty workflows with cinema view and optional chat. |
-| QR / Barcodes | Read codes, design QR content, generate/show/copy passwords and export PNG or SVG. |
+| Rooms / Party | Encrypted Room chats with unread indicators. Open standalone guest invitations in the browser and profile of your choice. |
+| QR / Barcodes | Scan codes, export QR designs as PNG or SVG, and share encrypted content with a password or a separate recipient key. |
 | Recovery | Masks, dictionaries, typo variations and remembered characters with optional positions, with resumable searches for supported encryption profiles. |
 | Convert | Images to PDF with page ordering, and Office to PDF through an installed LibreOffice instance. |
 | Shredder | Overwrite selected files with configurable patterns and pacing. |
 | Color Tool | Independent color selection and copyable HEX/RGB/sRGB output, including conversion of Display P3 input to sRGB. |
 | Design / Settings | Visual theme editing, individual category accents, configuration import/export, reorderable areas and separate windows. |
+
+## Choosing an encryption format
+
+Use Secure Share v5 for a password-protected file, text or QR message. It combines Argon2id with AES-256-GCM. For a known contact, choose X-Wing and import their public contact card. X-Wing combines ML-KEM-768 and X25519 for key establishment. The recipient unlocks their private identity locally. For someone without an identity, use recipient-key delivery. A Quick Share link carrying its opening key grants access to whoever receives it.
+
+## Watchparties and browser auto-fill
+
+Start a standalone party in the Secure Share panel. As host, copy the guest invitation from the party page or its extension popup. Guests can join through their browser, suggest links and use the optional chat. A Room can be attached later.
+
+YouTube and supported direct video files play on the party page. For services such as Prime Video or Netflix, open the title in your own account and connect its player using **Eridium for Watchparty and Auto-fill**. Each participant streams from the provider. The extension relays playback controls and timing. Audio and subtitle sharing depends on the tracks exposed by the player.
+
+Auto-fill pairs separately with the desktop app. Choose click-to-fill, field detection when opening the popup, or off.
 
 ## Storage and synchronization
 
