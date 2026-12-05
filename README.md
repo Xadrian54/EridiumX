@@ -4,7 +4,27 @@ Desktop tools for encryption, passwords, authenticator codes and local file tran
 
 Application source is maintained privately. This repository provides public release packages and documentation. `SecureExtended` remains the internal name in some paths and formats.
 
-## Getting started
+[Desktop app](#desktop-app) | [Browser extension](#eridium-for-watchparty-and-auto-fill) | [Downloads and release history](https://github.com/Xadrian54/EridiumX/releases)
+
+---
+
+## Eridium for Watchparty and Auto-fill
+
+Bring a video tab into a watchparty, or fill a login from your EridiumX vault. Watchparty works independently of the desktop app. Auto-fill has its own switch and pairs with the app separately.
+
+**Join a watchparty.** Open a guest invitation in your browser. YouTube and supported video files play on the party page. For Prime Video, Netflix or a supported embedded player, open the title with your own provider access. Use the extension to connect the watchparty and the player in either order. Each participant streams from the provider. The party shares playback commands and timing.
+
+**Watch several episodes.** Hosts and moderators can pause or skip from the player overlay or the extension popup. Choose a jump from 1 to 600 seconds. While the current episode plays, open another tab and queue its player link or episode page. The queue holds up to twelve entries. Turn on automatic link insertion to save a click when connecting another tab. Guests can suggest titles for approval.
+
+**Start a party.** Create one in the Secure Share panel and copy the guest invitation from the party page or its extension popup. Chat is optional, and you can attach a Room later.
+
+**Fill a login.** Pair the extension with EridiumX to use vault logins and authenticator codes. Choose click-to-fill, field detection when opening the popup, or off.
+
+---
+
+## Desktop app
+
+### Getting started
 
 Download your platform package from [Releases](https://github.com/Xadrian54/EridiumX/releases), extract the entire archive and keep the bundled runtime and libraries together.
 
@@ -44,14 +64,6 @@ Tab shortcuts
 ## Choosing an encryption format
 
 Use Secure Share v5 for a password-protected file, text or QR message. It combines Argon2id with AES-256-GCM. For a known contact, choose X-Wing and import their public contact card. X-Wing combines ML-KEM-768 and X25519 for key establishment. The recipient unlocks their private identity locally. For someone without an identity, use recipient-key delivery. A Quick Share link carrying its opening key grants access to whoever receives it.
-
-## Watchparties and browser auto-fill
-
-Start a standalone party in the Secure Share panel. As host, copy the guest invitation from the party page or its extension popup. Guests can join through their browser, suggest links and use the optional chat. A Room can be attached later.
-
-YouTube and supported direct video files play on the party page. For services such as Prime Video or Netflix, open the title in your own account and connect its player using **Eridium for Watchparty and Auto-fill**. Each participant streams from the provider. The extension relays playback controls and timing. Audio and subtitle sharing depends on the tracks exposed by the player.
-
-Auto-fill pairs separately with the desktop app. Choose click-to-fill, field detection when opening the popup, or off.
 
 ## Storage and synchronization
 
