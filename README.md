@@ -9,11 +9,7 @@ EridiumX is a portable desktop app for encrypting files and messages, managing p
 
 [Desktop setup](#desktop-app) | [Tools](#tools) | [Encryption formats](#choosing-an-encryption-format) | [Browser extension guide](#eridium-for-watchparty-and-auto-fill) | [Release history](https://github.com/Xadrian54/EridiumX/releases)
 
----
-
 ## Desktop app
-
-This guide covers **EridiumX v1.2.0**. Check the version on the download page before choosing an encryption profile.
 
 ### Getting started
 
@@ -24,6 +20,12 @@ Extract the entire archive and keep the bundled runtime and libraries together. 
 | Windows x64 | Run the included executable. |
 | Linux x64 | Run the included launcher. |
 | macOS Apple silicon | Open the included app. |
+
+### Language
+
+On first launch, EridiumX uses your system language if supported. Use the flag beside **Reset** to search for a language by name or code. Your selection takes effect immediately and is saved for future sessions.
+
+The 20 options are Arabic, Bengali, Chinese (Simplified and Traditional), Dutch, English, French, German, Hindi, Indonesian, Italian, Japanese, Korean, Polish, Portuguese (Brazil), Russian, Spanish, Turkish, Ukrainian and Vietnamese.
 
 ### Tab shortcuts
 
@@ -42,15 +44,22 @@ Extract the entire archive and keep the bundled runtime and libraries together. 
 | Vault sync | Optional bidirectional encrypted sync, offline-change detection, explicit conflict handling and bounded server backups. |
 | Secure Share | Inspect metadata, retrieve encrypted content and forward supported encrypted containers unchanged to a local device. |
 | Quick Share | Browser-based QR/NFC exchanges and native app reception, bounded collection counts and file expiry. Forward downloads to LocalSend or relay local receptions into an existing Quick exchange. |
+| Wi-Fi Transfer | Send or receive one file through a phone browser on the same Wi-Fi network or hotspot. [How to connect](#local-transfers) |
 | LocalSend | Local network discovery, manual IP entry, file selection, HTTPS transfer, progress and cancellation. Compatible with [LocalSend: Transfer Files](https://play.google.com/store/apps/details?id=org.localsend.localsend_app). |
 | Rooms / Party | Encrypted Room chats with unread indicators. Open standalone guest invitations in the browser and profile of your choice. |
 | QR / Barcodes | Scan codes from images, the clipboard or a screen selection. Export QR designs as PNG or SVG. QR Premium supports password-protected messages, short OpenPGP messages that fit the code, and existing Secure Share links for HPKE content. |
-| Redemption codes | Find codes with three to five groups of five characters, review unique matches, copy a code and open Steam’s activation page. Reading printed text from an image or game window requires local Tesseract OCR with English language data. |
+| Redemption codes | Capture text with `Ctrl+Shift+E` while the scanner or its compact window has focus. Review codes with three to five groups of five characters, copy them or open Steam’s activation page. |
 | Recovery | Masks, dictionaries, typo variations and remembered characters with optional positions, with resumable searches for supported encryption profiles. |
 | Convert | Images to PDF with page ordering, and Office to PDF through an installed LibreOffice instance. |
 | Shredder | Overwrite selected files with configurable patterns and pacing. |
 | Color Tool | Independent color selection and copyable HEX/RGB/sRGB output, including conversion of Display P3 input to sRGB. |
 | Design / Settings | Visual theme editing, individual category accents, configuration import/export, reorderable areas and separate windows. |
+
+## Local transfers
+
+**Wi-Fi Transfer** works offline with a phone browser. Connect both devices to the same Wi-Fi network or hotspot. On the computer, select the network adapter and choose a file to send or a folder to receive it in. Scan the QR code with your phone and follow the [certificate guidance](#notes). Each invitation allows one successful transfer and expires after ten minutes. The computer can receive files up to 2 GiB.
+
+**LocalSend** supports device discovery and multiple files. Enable encryption in the companion app. For manual connections, enter the other device’s local IPv4 address and its listening port, usually `53317`.
 
 ## Choosing an encryption format
 
@@ -63,9 +72,10 @@ Extract the entire archive and keep the bundled runtime and libraries together. 
 
 Anyone with a link that includes its opening key can use it while the share is available. To keep the link and key separate, send the key through a different channel.
 
+
 ### OpenPGP v6
 
-When creating a key pair, choose a profile supported by the person you exchange messages with. Each hybrid profile pairs an encryption key with a signing key.
+Hybrid encryption and signatures require compatible OpenPGP software on the receiving device. Check which profiles your contact supports before creating a key pair. Each profile below pairs an encryption key with a signing key.
 
 | Encryption | Digital signatures |
 | --- | --- |
@@ -76,23 +86,34 @@ Classical NIST and Brainpool profiles are also available. Check the recipient’
 
 ### HPKE identities and older X-Wing content
 
-New EridiumX identities use `ML-KEM-1024 + P-384` for encryption and `ML-DSA-87` for signatures. Share the public contact card and keep the password-protected identity file private. For new Room contact invitations, both participants need updated contact cards.
+**Existing X-Wing content** (`ML-KEM-768 + X25519`) can still be opened with the original identity and its password or the original recipient key, depending on how the content was encrypted. Keep those credentials for as long as you need access to older files and messages.
 
-**Upgrading from X-Wing?** Keep your original identity files, passwords and recipient keys. You need them to open older `ML-KEM-768 + X25519` content. To change recipients, open the re-encryption tool and select a new contact card or generate a new recipient key.
+**New HPKE exchanges** use `ML-KEM-1024 + P-384` for encryption and `ML-DSA-87` for signatures. If you are upgrading from X-Wing, create a new identity and share its updated public contact card with your contacts. Keep the password-protected private identity file on your device. Both participants need updated contact cards for new Room contact invitations.
+
+To change recipients, open the re-encryption tool and select a new contact card or generate a new recipient key.
 
 ## Storage and synchronization
 
 Vaults use Argon2id and authenticated AES-256-GCM encryption. Local saves retain the preceding revision in an encrypted `.bak` file. Server sync and backups require the matching backup extension and explicit session approval. Keep the server address, backup ID and dedicated token accessible outside the vault.
 
-The server applies a 64-snapshot retention policy alongside storage quotas. Restore a selected snapshot with its corresponding master password. Conflicting vault versions require a decision rather than silent replacement.
+The server applies a 64-snapshot retention policy alongside storage quotas. Restore a selected snapshot with its corresponding master password. If vault versions conflict, choose which version to keep.
 
-LocalSend works over a shared local network, including a suitable hotspot. Enable encryption in the companion app. Quick relay files are staged encrypted on disk, with bounded memory and cleanup. Passing an encrypted container unchanged requires a compatible decryption tool on the receiving device.
+Quick relay files are staged encrypted on disk, with bounded memory and cleanup. Passing an encrypted container unchanged requires a compatible decryption tool on the receiving device.
 
 ## Personalization
 
-Use **Design / Settings** to edit colors, font size and rounding, import/export `.properties` files, and arrange areas. **Areas show/hide** beside Reset provides quick access to visibility and window controls. Closing a separate area window docks it again. Areas start docked after an app restart. Hiding Password Manager or Authenticator locks its session.
+Use **Design / Settings** to edit colors, font size and rounding, import/export `.properties` files, and arrange areas. **Show or hide sections** beside **Reset** provides quick access to visibility and window controls. Closing a separate area window docks it again. Areas start docked after an app restart. Hiding Password Manager or Authenticator locks its session.
 
 Settings export excludes passwords, tokens, vault contents and server permissions, but can contain device names and folder paths. Imported themes apply immediately, imported operating preferences after restart. Display P3 colors outside sRGB are clipped after confirmation.
+
+## Notes
+
+- **Translations** are available in beta. Some labels, log entries and messages may be inaccurate or appear in another language.
+- **Wi-Fi Transfer** uses a temporary self-signed HTTPS certificate. Your browser may display a warning. Compare the certificate’s SHA-256 fingerprint with the one shown in EridiumX before continuing. If you cannot verify a match, cancel the transfer.
+- **Text recognition** from screenshots and images requires a local Tesseract installation with English language data. QR and barcode scanning works independently of Tesseract.
+- **Redemption codes** are captured only when you start a scan. EridiumX does not continuously monitor your screen or redeem codes automatically. You can enable automatic copying when exactly one code is found.
+- **Recovery** depends on the encryption profile. Unencrypted recovery checkpoints contain search inputs.
+- **Shredder** overwrites selected files. SSD wear levelling, snapshots and backups may retain copies.
 
 ---
 
@@ -112,9 +133,7 @@ Extract `eridium-autofill-X.Y.Z.zip`. In a Chromium-based browser, open **Extens
 
 ---
 
-## Notes
-
-Recovery compatibility depends on the encryption profile, and unencrypted recovery checkpoints contain search inputs. File overwriting cannot remove copies retained by SSD wear levelling, snapshots or backups.
+## Support
 
 For problem reports, include the version, operating system, affected workflow, error and reproduction steps. Remove passwords, keys, authenticator seeds and personal data.
 
