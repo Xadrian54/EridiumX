@@ -5,7 +5,7 @@ EridiumX is a portable desktop app for encrypting files and messages, managing p
 | Download | Where to find it |
 | --- | --- |
 | [**Desktop app**](https://github.com/Xadrian54/EridiumX/releases/latest) | Choose the archive for Windows, Linux or macOS under **Assets**. Java is included. |
-| [**Browser extension ZIP**](https://raw.githubusercontent.com/Xadrian54/EridiumX/main/eridium-autofill-0.6.1.zip) | You can also find the latest `eridium-autofill-X.Y.Z.zip` directly in the [repository root](https://github.com/Xadrian54/EridiumX/tree/main). |
+| [**Browser extension ZIP**](https://raw.githubusercontent.com/Xadrian54/EridiumX/main/eridium-autofill-0.6.2.zip) | You can also find the latest `eridium-autofill-X.Y.Z.zip` directly in the [repository root](https://github.com/Xadrian54/EridiumX/tree/main). |
 
 [Desktop setup](#desktop-app) | [Tools](#tools) | [Encryption formats](#choosing-an-encryption-format) | [Browser extension guide](#eridium-for-watchparty-and-auto-fill) | [Release history](https://github.com/Xadrian54/EridiumX/releases)
 
