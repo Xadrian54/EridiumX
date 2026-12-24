@@ -11,16 +11,27 @@ software free of charge for personal, non-commercial purposes.
 
 2. Restrictions
 
-Without prior written permission from the copyright holder,
-you may not:
+The following activities are strictly prohibited under
+this license, except where mandatory applicable law
+expressly provides otherwise:
 
-- Sell, sublicense or commercially exploit the software.
-- Redistribute, repackage or publicly mirror the software.
-- Modify or create derivative works of the software.
-- Extract, reproduce or reuse proprietary source code.
-- Remove copyright notices or ownership information.
-- Reverse engineer, decompile or disassemble the software,
-  except where expressly permitted by applicable law.
+- Selling, sublicensing or commercially exploiting the software.
+- Redistributing, repackaging or publicly mirroring the software.
+- Modifying, adapting or creating derivative works.
+- Extracting, reproducing or reusing proprietary source code.
+- Removing or altering copyright notices, attribution,
+  licensing information or ownership identifiers.
+- Reverse engineering, decompiling, disassembling or
+  otherwise attempting to reconstruct proprietary source code.
+- Incorporating proprietary components into other software,
+  products or services.
+
+No additional rights, permissions or exceptions are granted
+under this license, whether expressly or by implication.
+
+Public availability, free distribution by the copyright
+holder or failure to enforce these restrictions shall not
+constitute permission or a waiver of rights.
 
 3. Ownership
 
@@ -46,6 +57,10 @@ that cannot legally be excluded or limited.
 
 6. Reservation of Rights
 
-All rights not expressly granted are reserved.
+All rights not expressly granted under this license
+are reserved by the copyright holder.
+
+No rights are granted by implication, silence, tolerance
+or prior availability of the software.
 
 Mandatory statutory rights remain unaffected.
