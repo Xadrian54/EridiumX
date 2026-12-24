@@ -137,3 +137,11 @@ Some errors may leave no report. **Clear**, disabling diagnostics or exiting the
 Application source is maintained privately. This repository provides public release packages and documentation. `SecureExtended` remains the internal name in some paths and formats.
 
 [Project website](https://eridium.xyz)
+
+## License
+
+Starting with version 1.8.0, EridiumX is distributed under the
+[EridiumX License](LICENSE).
+
+Previous releases remain subject to their original licensing terms.
+Third-party components retain their respective licenses.
