@@ -140,7 +140,7 @@ Application source is maintained privately. This repository provides public rele
 
 ## License
 
-Starting with version 1.8.0, EridiumX is distributed under the
+Starting with version 1.8.1, EridiumX is distributed under the
 [EridiumX License](LICENSE).
 
 Previous releases remain subject to their original licensing terms.
