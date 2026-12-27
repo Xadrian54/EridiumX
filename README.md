@@ -103,7 +103,12 @@ Classical NIST and Brainpool profiles remain available for interoperability.
 
 **Existing X-Wing content** (`ML-KEM-768 + X25519`) can still be opened with the original identity and its password or the original recipient key, depending on how the content was encrypted. Keep those credentials for as long as you need access to older files and messages.
 
-**New HPKE exchanges** use `ML-KEM-1024 + P-384` for encryption and `ML-DSA-87` for signatures. If you are upgrading from X-Wing, create a new identity and share its updated public contact card with your contacts. Keep the password-protected private identity file on your device. Both participants need updated contact cards for new Room contact invitations.
+**New HPKE exchanges** support two encryption profiles:
+- `ML-KEM-768 + P-256` with `ML-DSA-65` for compact identities.
+- `ML-KEM-1024 + P-384` with `ML-DSA-87` as the default profile.
+
+Existing P-384 identities remain usable. The compact HPKE text format and P-256 profile require EridiumX v1.9.0 or later.
+When upgrading from X-Wing, create a new identity and share its updated public contact card. Keep the password-protected private identity file on your device.
 
 </details>
 
