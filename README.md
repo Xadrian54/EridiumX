@@ -28,11 +28,6 @@ On first launch, EridiumX uses your system language if supported. Use the flag b
 
 The 20 options are Arabic, Bengali, Chinese (Simplified and Traditional), Dutch, English, French, German, Hindi, Indonesian, Italian, Japanese, Korean, Polish, Portuguese (Brazil), Russian, Spanish, Turkish, Ukrainian and Vietnamese.
 
-### Tab shortcuts
-
-- Press `Ctrl+K` to open an area in the main window or `Ctrl+Shift+K` to open it in a separate window. Both shortcuts include hidden areas.
-- To open a tab in its own window, hold the right mouse button and drag the tab above the tab bar. With the left mouse button, hold for about 0.7 seconds before dragging.
-
 ## Tools
 
 | Area | What you can do |
@@ -46,19 +41,45 @@ The 20 options are Arabic, Bengali, Chinese (Simplified and Traditional), Dutch,
 | LocalSend | Local network discovery, manual IP entry, file selection, HTTPS transfer, progress and cancellation. Compatible with [LocalSend: Transfer Files](https://play.google.com/store/apps/details?id=org.localsend.localsend_app). |
 | SSH and TLS | Generate and convert SSH keys, compare fingerprints, inspect certificates and request Let’s Encrypt certificates for domains you control. |
 | Bookmarks and favorites | Import and export browser bookmarks as HTML. Save bookmarks and share favorites in separate encrypted `.sepass` files. |
-| QR codes and capture | Create and scan QR codes and barcodes. With the scanner or compact window focused, press `Ctrl+Shift+E` to capture a redemption code. |
+| QR codes and capture | Create and scan QR codes and barcodes, recognize printed text and extract redemption codes from images, screen regions or clipboard content. [Keyboard shortcuts](#keyboard-shortcuts) |
 | Utilities | Recover supported password-protected files from remembered details, inspect bundled libraries and more. |
 | Recovery | Masks, dictionaries, typo variations and remembered characters with optional positions, with resumable searches for supported encryption profiles. |
 | Convert | Images to PDF with page ordering, and Office to PDF through an installed LibreOffice instance. |
 | Shredder | Overwrite selected files and folders with configurable patterns and pacing. |
 | Color Tool | Independent color selection and copyable HEX/RGB/sRGB output, including conversion of Display P3 input to sRGB. |
-| Design / Settings | Visual theme editing, individual category accents, configuration import/export, reorderable areas and separate windows. |
+| Design / Settings | Customize themes, category accents and keyboard shortcuts, reorder areas, manage separate windows and import or export configurations. |
+
+### Keyboard shortcuts
+
+Customize keyboard shortcuts under **Design / Settings**. You can reassign or disable individual shortcuts, identify conflicting assignments and restore the defaults. Changes take effect immediately, and tooltips reflect the current assignments.
+
+| Default shortcut | Action |
+| --- | --- |
+| `Ctrl+K` | Open an area in the main window, including hidden areas. |
+| `Ctrl+Shift+K` | Open an area in a separate window, including hidden areas. |
+| `Ctrl+Shift+Q` | Scan a QR code or barcode from a selected screen region. |
+| `Ctrl+Shift+E` | Capture a redemption code while the scanner or compact window is focused. |
+| `Ctrl+Shift+V` | Recognize a redemption code from the clipboard. |
+
+Press `Esc` or right-click to cancel a screen selection.
+
+### Tab management
+
+To open a tab in a separate window, hold the right mouse button and drag it above the tab bar. Alternatively, hold the left mouse button for about 0.7 seconds before dragging.
 
 ## Local transfers
 
 **Wi-Fi Transfer** works without a phone app or internet connection. Connect both devices to the same Wi-Fi network or hotspot, choose the computer’s adapter and select a file to send or a folder to receive it in. Scan the QR code and [check the certificate](#notes). Invitations expire after ten minutes. Downloads can be retried until the session ends. One successful upload of up to 2 GiB closes a receiving session.
 
 **LocalSend** supports discovery and multiple files. For manual connections, enter the other device’s local IPv4 address and listening port, usually `53317`. Enable encryption in the [companion app](https://play.google.com/store/apps/details?id=org.localsend.localsend_app).
+
+## Text recognition (OCR)
+
+EridiumX uses Tesseract OCR to recognize printed text and redemption codes from images and selected screen regions. Recognition runs locally without uploading image content to an external service.
+
+English, German and Japanese are included. Another 17 language models can be downloaded and verified individually.
+
+EridiumX automatically detects supported Tesseract installations and checks the required language data before recognition. You can also select a custom executable, manage language models and check for Tesseract updates independently of EridiumX.
 
 ## Choosing an encryption format
 
@@ -94,11 +115,14 @@ Classical NIST and Brainpool profiles remain available for interoperability.
 - **Share favorites** remain in memory until cleared or closed unless saved as an encrypted file. Links you copy or open can remain in clipboard or browser history.
 - **Translations** are available in beta. Some labels, log entries and messages may be inaccurate or appear in another language.
 - **Wi-Fi Transfer** uses a temporary self-signed HTTPS certificate. Your browser may display a warning. Compare the certificate’s SHA-256 fingerprint with the one shown in EridiumX before continuing. If you cannot verify a match, cancel the transfer.
-- **Text recognition** from screenshots and images requires a local Tesseract installation with English language data. QR and barcode scanning works independently of Tesseract.
 - **Redemption codes** are captured only when you start a scan. EridiumX does not continuously monitor your screen or redeem codes automatically. You can enable automatic copying when exactly one code is found.
 - **Recovery** depends on the encryption profile. Unencrypted recovery checkpoints contain search inputs.
 - **Shredder** overwrites selected files. SSD wear levelling, snapshots and backups may retain copies.
 - **Document conversion** from Office formats to PDF requires LibreOffice.
+- **Text recognition (OCR)** runs locally using Tesseract. English, German and Japanese language models are included. Additional language models can be downloaded individually through Components.
+  - **Windows:** Tesseract is bundled with the desktop application. No separate installation is required.
+  - **Linux:** EridiumX uses the system-installed Tesseract OCR engine. Install `tesseract-ocr` on Ubuntu, Debian or Zorin OS, or `tesseract` on Fedora and Arch Linux.
+  - **QR and barcode scanning** works independently of Tesseract.
 
 <details>
 <summary>SSH and Let’s Encrypt setup</summary>
@@ -131,7 +155,6 @@ Download the current `eridium-autofill-X.Y.Z.zip` from the [repository root](htt
 2. Repeat the action that failed. Open **Error log** (**Fehlerprotokoll**) and select **Copy**.
 3. Review the report before sharing. Include the app version, operating system, steps to reproduce the issue and what you expected to happen. Remove passwords, keys, authenticator seeds, private links and personal data.
 
-EridiumX remembers the setting and keeps up to 24 reports in memory during the current session. Reports contain exception types and stack locations. 
 Some errors may leave no report. **Clear**, disabling diagnostics or exiting the app clears the in-memory reports.
 
 Application source is maintained privately. This repository provides public release packages and documentation. `SecureExtended` remains the internal name in some paths and formats.
