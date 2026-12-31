@@ -128,6 +128,7 @@ When upgrading from X-Wing, create a new identity and share its updated public c
   - **Windows:** Tesseract is bundled with the desktop application. No separate installation is required.
   - **Linux:** EridiumX uses the system-installed Tesseract OCR engine. Install `tesseract-ocr` on Ubuntu, Debian or Zorin OS, or `tesseract` on Fedora and Arch Linux.
   - **QR and barcode scanning** works independently of Tesseract.
+- **Video encoding** requires a local FFmpeg executable with the corresponding codecs. FFmpeg can be selected manually or placed alongside EridiumX without modifying the system PATH.
 
 <details>
 <summary>SSH and Let’s Encrypt setup</summary>
